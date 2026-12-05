@@ -33,7 +33,8 @@ driver and the NVIDIA Container Toolkit.
 
 On ROS One, ``use_cuda:=true`` of the ROS 1 launch files of the dnn nodes (``dnn_*.launch``) runs the node in
 ``ghcr.io/ros-perception/opencv_apps:jetson-one-jammy`` (ROS One for NVIDIA Jetson of JetPack 6.2, Ubuntu 22.04) by
-default, or ``jetson-one-noble`` (JetPack 7.2, Ubuntu 24.04) by ``cuda_image`` (``docker/jetson-one/Dockerfile``), with the ROS master of the host (``ROS_MASTER_URI``); on NVIDIA Jetson,
+default, or ``jetson-one-noble`` (JetPack 7.2, Ubuntu 24.04) or ``one-cuda`` (x86_64, CUDA 12.6, Ubuntu 22.04, e.g.
+``cuda_image:=ghcr.io/ros-perception/opencv_apps:one-cuda`` on a desktop) by ``cuda_image`` (``docker/jetson-one/Dockerfile``), with the ROS master of the host (``ROS_MASTER_URI``); on NVIDIA Jetson,
 ``scripts/run_in_docker`` gives the GPU by ``--runtime nvidia`` instead of ``--gpus all``.
 
 The images can also be built in opencv_apps, e.g. ``docker build -f docker/cuda/Dockerfile --build-arg

@@ -8,7 +8,10 @@
 #   JetPack 7.2 (Orin and Thor, CUDA 13.2, Ubuntu 24.04):
 #     docker build -f docker/jetson-one/Dockerfile --build-arg BASE_IMAGE=nvcr.io/nvidia/cuda:13.2.1-cudnn-devel-ubuntu24.04 \
 #       --build-arg CUDA_ARCH_BIN="8.7;11.0" -t opencv_apps:jetson-one-noble .
-# (the same base images as jetson-humble and jetson-jazzy of docker/jetson/Dockerfile of ROS 2),
+#   x86_64 with the GPUs of the desktops (CUDA 12.6, the NVIDIA driver of CUDA 12.6 or later, e.g. 7.5 of RTX 20 series):
+#     docker build -f docker/jetson-one/Dockerfile --build-arg BASE_IMAGE=nvidia/cuda:12.6.3-cudnn-devel-ubuntu22.04 \
+#       --build-arg CUDA_ARCH_BIN="7.5;8.6;8.9;9.0" -t opencv_apps:one-cuda .
+# (JetPack on the same base images as jetson-humble and jetson-jazzy of docker/jetson/Dockerfile of ROS 2),
 # and run a launch file of opencv_apps of ROS One on the host with the node in the container, e.g.
 #   roslaunch opencv_apps dnn_object_detection.launch image:=/camera/color/image_raw use_cuda:=true \
 #     cuda_image:=opencv_apps:jetson-one-jammy
