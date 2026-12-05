@@ -110,6 +110,22 @@ ros2 launch opencv_apps rgbd_odometry.launch.xml image:=/camera/camera/color/ima
   depth:=/camera/camera/aligned_depth_to_color/image_raw camera_info:=/camera/camera/color/camera_info
 ```
 
+**ROS One**: the docker images `jetson-one-jammy` (JetPack 6.2, Ubuntu 22.04) and `jetson-one-noble` (JetPack 7.2,
+Ubuntu 24.04), built from [docker/jetson-one/Dockerfile](docker/jetson-one/Dockerfile), have ROS One and OpenCV with opencv_contrib built with CUDA
+and cuDNN. `use_cuda:=true` of the ROS 1 launch files of the dnn nodes runs the node in it (by
+[scripts/run_in_docker](scripts/run_in_docker), with the ROS master of the host, `ROS_MASTER_URI`), and the other nodes
+(e.g. `detection_3d`, `rgbd_odometry`) run on the host, with `ros-one-opencv-apps` (3.1.0 and later, of
+`<codename>-testing` of ros.packages.techfak.net) and the OpenCV of Ubuntu as above:
+
+```bash
+roslaunch opencv_apps dnn_object_detection.launch image:=/camera/color/image_raw use_cuda:=true \
+  cuda_image:=ghcr.io/ros-perception/opencv_apps:jetson-one-jammy  # or jetson-one-noble of JetPack 7.2
+roslaunch opencv_apps detection_3d.launch input:=/dnn_object_detection/detections \
+  depth:=/camera/aligned_depth_to_color/image_raw camera_info:=/camera/color/camera_info
+# or build the image on the Jetson (about an hour or more), in opencv_apps; see the Dockerfile for JetPack 7.2
+docker build -f docker/jetson-one/Dockerfile -t opencv_apps:jetson-one-jammy .
+```
+
 The CI builds and tests opencv_apps on arm64 with the Ubuntu and the apt repository of JetPack 6.2 and 7.2 (the second
 choice), including the odometry and the 2D map of `launch/laser_odometry_slam.launch.xml`.
 
